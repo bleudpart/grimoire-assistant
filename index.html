@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr" data-edition="offline">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le Grimoire des Saveurs</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+  <meta name="theme-color" content="#F6EEDF">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <main>
+    <div id="library" class="book">
+      <header class="masthead">
+        <button id="key-button" class="key-button online-only" type="button" aria-haspopup="dialog" title="Configurer une clé API pour la traduction">🔑 Clé IA</button>
+        <p class="eyebrow">Daniel Partel vous présente son</p>
+        <h1>Grimoire <em>des Saveurs</em></h1>
+        <p class="hand online-only">Des millions de recettes du monde entier, traduites et guidées pas à pas</p>
+        <p class="online-only">Un objectif pour le projet · Édition de démonstration</p>
+        <p class="hand offline-only">Recettes du monde à consulter hors ligne et à suivre pas à pas</p>
+        <p id="catalog-total" role="status">Catalogue : calcul en cours…</p>
+      </header>
+      <div class="ornament" aria-hidden="true">— ❦ —</div>
+      <section aria-labelledby="catalog-title">
+        <h2 id="catalog-title">Table des chapitres</h2>
+        <label class="catalog-search">Rechercher <input id="query" type="search" maxlength="160" placeholder="Ex. poulet ail"></label>
+        <div class="filters archive-filters">
+          <label>Pays <select id="country"><option value="">Tous les pays</option></select></label>
+          <label>Temps max <select id="max-time">
+            <option value="">Tous</option><option value="15">15 min</option>
+            <option value="30">30 min</option><option value="60">1 h</option>
+          </select></label>
+          <button id="random-recipe" type="button">Recette au hasard</button>
+          <button id="favorites-tab" type="button" aria-pressed="false">☆ Mes favoris</button>
+        </div>
+        <p id="catalog-status" role="status">Chargement du catalogue…</p>
+        <ul id="results" class="results"></ul>
+        <button id="more-results" type="button" hidden>Afficher plus de recettes</button>
+      </section>
+      <article id="recipe" class="recipe" aria-labelledby="recipe-title" hidden>
+        <button id="bookmark" class="ribbon" type="button" aria-label="Marque-page favori" aria-pressed="false">☆</button>
+        <p id="origin" class="hand"></p>
+        <h2 id="recipe-title" tabindex="-1"></h2>
+        <p id="recipe-meta"></p>
+        <p id="fallback-notice" class="fallback-notice" role="note" hidden></p>
+        <img id="recipe-image" alt="" hidden>
+        <div class="ornament" aria-hidden="true">— ❦ —</div>
+        <aside id="provenance" class="provenance" aria-labelledby="provenance-title" hidden>
+          <h3 id="provenance-title">Provenance et licence</h3>
+          <p id="provenance-source"></p>
+          <p id="provenance-author"></p>
+          <p id="provenance-changes"></p>
+          <p id="provenance-license"></p>
+        </aside>
+        <div class="recipe-grid">
+          <section aria-labelledby="ingredient-title">
+            <h3 id="ingredient-title">Ingrédients</h3>
+            <div class="portions" role="group" aria-label="Nombre de convives">
+              <button id="less" type="button" aria-label="Retirer un convive">−</button>
+              <output id="servings"></output>
+              <button id="more" type="button" aria-label="Ajouter un convive">+</button>
+            </div>
+            <ul id="ingredients" class="ingredients"></ul>
+          </section>
+          <section aria-labelledby="method-title">
+            <h3 id="method-title">La préparation</h3>
+            <ol id="method"></ol>
+            <button id="open-chapter" type="button" class="primary">Ouvrir le mode Pas à Pas</button>
+          </section>
+        </div>
+      </article>
+      <p id="recipe-status" role="status"></p>
+      <footer>© 2026 Daniel Partel — Le Grimoire des Saveurs
+        <p class="offline-only"><a href="privacy.html">Confidentialité</a></p>
+      </footer>
+    </div>
+    <section id="chapter" class="book chapter" aria-labelledby="step-title" hidden>
+      <header class="chapter-top">
+        <button id="close-chapter" type="button">Retour à la fiche complète</button>
+        <p id="chapter-recipe" class="hand"></p>
+      </header>
+      <div class="ornament" aria-hidden="true">— ❦ —</div>
+      <h2 id="step-title" class="eyebrow" tabindex="-1"></h2>
+      <progress id="progress" aria-label="Progression de la recette"></progress>
+      <p id="instruction" class="instruction"></p>
+      <aside class="step-ingredients">
+        <h3>Pour cette étape</h3>
+        <ul id="step-ingredients"></ul>
+        <p id="no-ingredients" hidden>Aucun ingrédient à ajouter.</p>
+      </aside>
+      <div id="timer" class="timer" hidden>
+        <button id="timer-toggle" type="button"></button>
+        <output id="countdown" role="timer" aria-label="Temps restant" aria-live="off"></output>
+        <button id="timer-reset" type="button">Réinitialiser</button>
+      </div>
+      <nav class="chapter-nav" aria-label="Tourner les pages">
+        <button id="previous" type="button">← Page précédente</button>
+        <button id="next" type="button" class="primary">Page suivante →</button>
+      </nav>
+    </section>
+  </main>
+  <dialog id="key-dialog" class="key-dialog" aria-labelledby="key-title">
+    <form id="key-form" method="dialog">
+      <h2 id="key-title">Clé IA personnelle</h2>
+      <p>Collez une clé API gratuite pour traduire automatiquement les recettes en français. Elle reste dans ce navigateur et n’est envoyée qu’au serveur du Grimoire pour la traduction.</p>
+      <label>Fournisseur
+        <select id="key-provider">
+          <option value="gemini">Google Gemini</option>
+          <option value="groq">Groq</option>
+        </select>
+      </label>
+      <label>Clé API <input id="key-input" type="password" autocomplete="off" spellcheck="false" maxlength="512"></label>
+      <p id="key-status" role="status"></p>
+      <div class="key-actions">
+        <button id="key-clear" type="button">Effacer la clé</button>
+        <button value="cancel" formnovalidate>Fermer</button>
+        <button id="key-save" type="submit" value="save" class="primary">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+  <p id="announcement" class="sr-only" role="status"></p>
+  <noscript>Active JavaScript pour ouvrir le Grimoire.</noscript>
+  <script src="pwa-register.js" defer></script>
+</body>
+</html>

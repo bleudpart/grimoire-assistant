@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "Le Grimoire des Saveurs",
+  "short_name": "Le Grimoire",
+  "description": "Un catalogue de recettes du monde à consulter hors ligne.",
+  "lang": "fr-FR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6EEDF",
+  "theme_color": "#F6EEDF",
+  "icons": [
+    {
+      "src": "icons/grimoire-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/grimoire-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/grimoire-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
